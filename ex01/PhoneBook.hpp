@@ -21,12 +21,12 @@ class PhoneBook
 {
 private:
 	Contact	*_contacts[SIZE];
-	uint	_count;
+	unsigned int	_count;
 	bool	_valid_contacts_index(int index) const;
 	void	_set_contact(Contact *contact);
-	Contact *_get_contact(uint index) const;
+	Contact *_get_contact(unsigned int index) const;
 	void	_contacts_display(void) const;
-	void	_contact_display(Contact *contact, uint index) const;
+	void	_contact_display(Contact *contact, unsigned int index) const;
 public:
 	PhoneBook();
 	~PhoneBook();
