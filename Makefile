@@ -21,6 +21,9 @@ re:			fclean all
 hub:		## collect the nine modules into the runner and docs pages
 			node hub/collect.mjs
 
+wasm:		## every exercise to WebAssembly for the runner's Run button (needs emsdk)
+			node hub/wasm.mjs
+
 web:		hub  ## the runner (web/dist)
 			cd web && npm ci && npm run build
 
@@ -37,4 +40,4 @@ e2e:		docs  ## Playwright on the built site (SITE_URL=... for the live one)
 help:		## list targets
 			@grep -E '^[a-z0-9-]+:.*##' Makefile | sed 's/:.*##/\t/' | expand -t 14
 
-.PHONY:		all test clean fclean re hub web docs docs-serve e2e help
+.PHONY:		all test clean fclean re hub wasm web docs docs-serve e2e help

@@ -48,6 +48,11 @@ for (const [n, m] of Object.entries(meta)) {
           stderr: read(join(cd, "stderr.expected")) ?? "",
           status: Number(read(join(cd, "status")) ?? 0),
           filtered: existsSync(join(cd, "filter")) || undefined,
+          // For the live run in the browser (WebAssembly, built by hub/wasm.mjs):
+          // the sed filter its output goes through, and the output expected from
+          // clang++ with libc++ where that differs from the g++ recording.
+          filter: read(join(cd, "filter")) ?? undefined,
+          wasm: read(join(cd, "stdout.libc++")) ?? read(join(cd, "stdout.clang++")) ?? undefined,
           files: given, produces: produced,
         });
       }

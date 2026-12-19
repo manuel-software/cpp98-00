@@ -27,6 +27,8 @@ A case is a folder `tests/cases/<exercise>/<name>/`:
 | `files/` | files copied into the working folder first |
 | `filter` | `sed` script applied to the output (timestamps, randomness) |
 | `stdout` | the expected output |
+| `stdout.clang++` | the expected output from `clang++`, where it differs (unsequenced calls in another order) |
+| `stdout.libc++` | the expected output from the WebAssembly build (clang with libc++), where it differs: libc++ destroys a vector's elements last to first |
 | `stderr.expected` | the expected error output, if any |
 | `status` | the expected exit code, if not 0 |
 | `produces/` | files the program must write |
@@ -42,3 +44,7 @@ tests/run.sh --update ex01      # record again after a change, then read the dif
 ## CI
 
 Every push builds each exercise with `g++` and `clang++` and runs `tests/run.sh`. The hub site in `CPP-Module-00` checks out all nine repositories, collects their sources and recorded runs into the [runner](/demo/) and these pages, and tests the result with Playwright on phones and desktops.
+
+## In the browser
+
+The hub also builds every exercise with [emscripten](https://emscripten.org) (`hub/wasm.mjs`, same `-std=c++98 -Wall -Wextra -Werror`) and runs each recorded case against the WebAssembly build, first in Node.js, then again in a browser through the runner's **Run** button (Playwright). Both use the same comparison as `tests/run.sh` (`web/src/compare.mjs`). Running the cases on a second compiler and standard library already found two real bugs: a range check that relied on a 64-bit `long`, and an array that was never initialised.
