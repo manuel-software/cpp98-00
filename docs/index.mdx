@@ -6,14 +6,14 @@ description: "Thirty-five small C++98 programs in nine modules, from classes and
 <Hero
   label="cpp98"
   title={<>Nine modules<br />of C++98.</>}
-  lead="A personal learning project: thirty-five small programs that walk through C++ the old-fashioned way, in C++98 with no external libraries. Each module is its own repository, each exercise builds on its own, and every program runs in CI under AddressSanitizer, LeakSanitizer and UBSan against recorded runs. The runner shows the source next to those runs."
+  lead="A personal learning project: thirty-five small programs that walk through C++ the old-fashioned way, in C++98 with no external libraries. Each module is its own repository, each exercise builds on its own, and every program runs in CI under AddressSanitizer, LeakSanitizer and UBSan against recorded runs. The runner shows the source next to those runs, and runs the real programs in your browser, compiled to WebAssembly."
   image="assets/runner.png"
   imageAlt="The runner: module and exercise buttons, a terminal replaying a run, and the source with highlighting"
   demo="demo/"
   github="https://github.com/mlrcbsousa/CPP-Module-00"
 />
 
-<Spec items={[["language", "C++98, -Wall -Wextra -Werror"], ["modules", "9 repositories, 35 exercises"], ["tests", "recorded runs under ASan, LSan and UBSan"], ["browser", "runner with source and real output"]]} />
+<Spec items={[["language", "C++98, -Wall -Wextra -Werror"], ["modules", "9 repositories, 35 exercises"], ["tests", "recorded runs under ASan, LSan and UBSan"], ["browser", "the real programs in WebAssembly, with your own input"]]} />
 
 ## The modules
 
@@ -38,4 +38,4 @@ make                 # builds every exercise in its folder
 make test            # recorded runs, built with sanitizers
 ```
 
-Or [open the runner](/demo/): pick a module and an exercise, read the code, press **Replay**.
+Or [open the runner](/demo/): pick a module and an exercise, read the code, change the arguments or the input and press **Run**. **Replay** shows the run recorded in CI.

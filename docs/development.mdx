@@ -9,6 +9,7 @@ description: "How the hub is built: Make targets, collecting the nine module rep
 make            # build every exercise of this module
 make test       # tests/run.sh: recorded runs under sanitizers
 make hub        # collect the nine modules (needs ../cpp-module-0N or MODULES_DIR)
+make wasm       # every exercise to WebAssembly in web/bin, then check every case (needs emsdk)
 make web        # the runner in web/dist
 make docs       # this site in site/, runner at /demo/
 make e2e        # Playwright on the built site
@@ -24,13 +25,23 @@ make help       # all targets
 
 The exercise titles and descriptions live in `hub/modules.json`.
 
+`hub/wasm.mjs` compiles each exercise with `em++` into `web/bin/m<NN>-<ex>.js` and `.wasm` (about 70 KB gzipped each), then runs every recorded case in Node.js and compares it like `tests/run.sh` does. The flags that matter:
+
+- `-fwasm-exceptions`: native WebAssembly exceptions, smaller and faster than the JavaScript fallback;
+- `-sMODULARIZE -sINVOKE_RUN=0 -sEXIT_RUNTIME=1`: one fresh instance per run, started with `callMain(args)`;
+- `-sGLOBAL_BASE=1048576`: data from 1 MiB up, so printed addresses have six or more hex digits and normalise to `0xADDRESS` like the native runs.
+
+Input and output go through `FS.init` byte by byte rather than `print`, which would add a newline to an unfinished last line. CI pins the emscripten version (`EMSDK_VERSION` in `pages.yml`).
+
 ## The runner
 
 `web/` is one TypeScript file bundled with esbuild into a single HTML page. It builds every node with `textContent`, so program output and source are never parsed as HTML. The address in the bar keeps the module, exercise and run (`#03/ex02/run`), so a link opens the same view.
 
+**Run** starts the program in a Web Worker (`web/src/program.worker.ts`, built to `worker.js`): it loads `bin/<program>.js`, writes the case's input files into a working folder, runs the program with the arguments and input from the form, and sends back the output, the exit code and any file it wrote. The page stops a run that takes more than 10 seconds. With the recorded arguments and input it says whether the output matches the recording; arguments are split like a shell does (quotes and backslashes).
+
 ## Tests
 
-`web/e2e/` holds the Playwright tests: every docs page renders and its internal links resolve, link-preview tags, no sideways scrolling and 16px fields on phones, and the runner (all 35 exercises present, replaying a run, the address in the bar, source tabs).
+`web/e2e/` holds the Playwright tests: every docs page renders and its internal links resolve, link-preview tags, no sideways scrolling and 16px fields on phones, and the runner (all 35 exercises present, replaying a run, the address in the bar, source tabs). `live.spec.ts` presses **Run** on every recorded case and expects the recorded output, then checks custom arguments, standard input, files a program writes and shell-like argument splitting.
 
 ## Layout
 
@@ -38,7 +49,7 @@ The exercise titles and descriptions live in `hub/modules.json`.
 ex00/ ex01/ ex02/        exercises, each with its own Makefile
 tests/run.sh             recorded-run checker (same file in all nine repos)
 tests/cases/             recorded runs
-hub/                     modules.json and collect.mjs
+hub/                     modules.json, collect.mjs and wasm.mjs
 web/                     the runner
 website/                 the docs site (Fumadocs)
 docs/                    pages; module-NN.mdx are generated

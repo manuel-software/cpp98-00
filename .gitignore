@@ -16,3 +16,4 @@ site/
 modules/
 docs/module-*.mdx
 web/src/data.gen.json
+web/bin/

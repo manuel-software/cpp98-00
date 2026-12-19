@@ -63,6 +63,13 @@
   .tabs { display: flex; gap: 4px; overflow-x: auto; flex-wrap: nowrap; }
   .tabs button { white-space: nowrap; min-height: 36px; padding: 6px 10px; }
   .tabs button[aria-selected=true] { background: var(--bg); border-color: var(--fg); }
+  .run { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: start; padding: 10px 8px 2px; }
+  .run label { font: 12px var(--mono); color: var(--muted-fg); padding-top: 10px; }
+  .run input, .run textarea { font: 16px/1.4 var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; width: 100%; min-height: 40px; resize: vertical; }
+  .run input:focus, .run textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .result { font: 12px var(--mono); margin: 0; padding: 0 12px; }
+  .result:empty { display: none; } .result[data-result=match] { color: var(--ok); } .result[data-result=differs], .result[data-result=error] { color: var(--err); }
   .note { font: 12px var(--mono); color: var(--muted-fg); margin: 0; padding: 0 12px 10px; }
   footer { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; padding: 12px 16px; border-top: 1px solid var(--border); font: 12px var(--mono); color: var(--muted-fg); }
   footer a { color: inherit; }
@@ -78,7 +85,7 @@
 </header>
 <main>
   <div><h1>C++ exercise runner</h1>
-  <p class="lead">Nine modules of C++98 exercises, from classes to templates and the STL. Pick one, read the source, and replay the runs recorded from the real program, built with AddressSanitizer and UBSan in CI.</p></div>
+  <p class="lead">Nine modules of C++98 exercises, from classes to templates and the STL. Pick one, read the source, and run the real program in your browser (compiled to WebAssembly) with your own arguments and input, or replay the runs recorded in CI under AddressSanitizer and UBSan.</p></div>
   <section class="picker" aria-label="Pick an exercise">
     <div class="row" id="modules"><span>module</span></div>
     <div class="row" id="exercises"><span>exercise</span></div>
@@ -87,7 +94,14 @@
   <section id="about" aria-live="polite"><h2></h2><p></p></section>
   <div class="stage">
     <section class="card" aria-label="Terminal">
-      <div class="bar"><button class="primary" data-run>Replay</button><button data-all>Show all</button></div>
+      <form class="run" id="runform" aria-label="Arguments and input">
+        <label for="args">arguments</label>
+        <input id="args" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="none">
+        <label for="stdin">input</label>
+        <textarea id="stdin" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="none (stdin is empty)"></textarea>
+      </form>
+      <div class="bar"><button class="primary" data-live title="Run the real program, compiled to WebAssembly, in your browser">Run</button><button data-run title="Replay the recorded run">Replay</button><button data-all>Show all</button><button data-reset title="Back to the recorded arguments and input">Reset</button></div>
+      <p class="result" id="result" role="status" data-result=""></p>
       <pre class="term" id="term" aria-label="Program output"></pre>
       <p class="note" id="note"></p>
     </section>
@@ -97,7 +111,7 @@
     </section>
   </div>
 </main>
-<footer><span>Runs recorded from the real binaries by each module's <code>tests/run.sh</code></span><span>Build <code data-version>__VERSION__</code> · <a href="../">docs</a> · <a href="https://github.com/mlrcbsousa/CPP-Module-00">source</a></span></footer>
+<footer><span>Run: the real sources built with emscripten. Replay: runs recorded by each module's <code>tests/run.sh</code></span><span>Build <code data-version>__VERSION__</code> · <a href="../">docs</a> · <a href="https://github.com/mlrcbsousa/CPP-Module-00">source</a></span></footer>
 <script>/*BUNDLE*/</script>
 </body>
 </html>
