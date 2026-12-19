@@ -1,0 +1,24 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        compiler: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build every exercise (-Wall -Wextra -Werror -std=c++98)
+        run: |
+          status=0
+          for e in ex*/; do
+            echo "::group::${e%/}"
+            make -C "$e" CC=${{ matrix.compiler }} CXX=${{ matrix.compiler }} || status=1
+            echo "::endgroup::"
+          done
+          exit $status

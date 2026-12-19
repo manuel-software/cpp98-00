@@ -16,7 +16,7 @@ PhoneBook::PhoneBook(): _contacts(), _count() { /* No-op */ }
 
 PhoneBook::~PhoneBook()
 {
-	for (uint i = 0; i < _count; i++)
+	for (unsigned int i = 0; i < _count; i++)
 		delete _contacts[i];
 }
 
@@ -78,7 +78,7 @@ void	PhoneBook::_set_contact(Contact *contact)
 		// delete oldest
 		delete _contacts[0];
 		// move all left
-		for (uint i = 1; i < SIZE; i++)
+		for (unsigned int i = 1; i < SIZE; i++)
 			_contacts[i - 1] = _contacts[i];
 	}
 	else
@@ -91,13 +91,13 @@ void	PhoneBook::_contacts_display(void) const
 	ft_putendl("+-------------------------------------------+");
 	ft_putendl("|     Index|First name| Last name|  Nickname|");
 	ft_putendl("+-------------------------------------------+");
-	for (uint i = 0; i < _count; i++)
+	for (unsigned int i = 0; i < _count; i++)
 		_contact_display(_contacts[i], i);
 	ft_putendl("+-------------------------------------------+");
 
 }
 
-void	PhoneBook::_contact_display(Contact *contact, uint index) const
+void	PhoneBook::_contact_display(Contact *contact, unsigned int index) const
 {
 	std::string	first_name 	= truncate(contact->get_first_name());
 	std::string	last_name 	= truncate(contact->get_last_name());
@@ -125,7 +125,7 @@ bool	PhoneBook::_valid_contacts_index(int index) const
 	return (index >= 0 && index < SIZE);
 }
 
-Contact *PhoneBook::_get_contact(uint index) const
+Contact *PhoneBook::_get_contact(unsigned int index) const
 {
 	if (index < SIZE)
 		return (_contacts[index]);
