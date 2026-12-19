@@ -1,0 +1,57 @@
+ADD
+Name0
+Last0
+Nick0
+000
+secret 0
+ADD
+Name1
+Last1
+Nick1
+111
+secret 1
+ADD
+Name2
+Last2
+Nick2
+222
+secret 2
+ADD
+Name3
+Last3
+Nick3
+333
+secret 3
+ADD
+Name4
+Last4
+Nick4
+444
+secret 4
+ADD
+Name5
+Last5
+Nick5
+555
+secret 5
+ADD
+Name6
+Last6
+Nick6
+666
+secret 6
+ADD
+Name7
+Last7
+Nick7
+777
+secret 7
+ADD
+Name8
+Last8
+Nick8
+888
+secret 8
+SEARCH
+0
+EXIT

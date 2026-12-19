@@ -1,0 +1,18 @@
+[
+  {
+    "out": "../docs/assets/og.jpg",
+    "path": "cpp98",
+    "title": ["Nine modules", "of C++98."],
+    "meta": "classes · references · operators · inheritance · casts · templates · STL",
+    "image": "../docs/assets/runner.png",
+    "position": "50% 30%"
+  },
+  {
+    "out": "../docs/assets/og-demo.jpg",
+    "path": "cpp98/demo",
+    "title": ["Read it,", "then run it."],
+    "meta": "C++ exercise runner · source and recorded runs",
+    "image": "../docs/assets/runner.png",
+    "position": "50% 30%"
+  }
+]

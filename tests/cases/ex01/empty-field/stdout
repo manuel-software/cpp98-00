@@ -1,0 +1,26 @@
+Welcome to your PhoneBook!
+What would you like to do?
+(ADD, SEARCH, EXIT)
+> First Name?
+> First Name can not be empty!
+First Name?
+> Last Name?
+> Nickname?
+> Phone Number?
+> Darkest Secret?
+> What would you like to do?
+(ADD, SEARCH, EXIT)
+> +-------------------------------------------+
+|     Index|First name| Last name|  Nickname|
++-------------------------------------------+
+|         0|     Grace|    Hopper|   Amazing|
++-------------------------------------------+
+Select contact with index:
+> First Name:     Grace
+Last Name:      Hopper
+Nickname:       Amazing
+Phone Number:   555
+Darkest Secret: bugs
+What would you like to do?
+(ADD, SEARCH, EXIT)
+> 

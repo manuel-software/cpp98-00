@@ -1,0 +1,87 @@
+Welcome to your PhoneBook!
+What would you like to do?
+(ADD, SEARCH, EXIT)
+> First Name?
+> Last Name?
+> Nickname?
+> Phone Number?
+> Darkest Secret?
+> What would you like to do?
+(ADD, SEARCH, EXIT)
+> First Name?
+> Last Name?
+> Nickname?
+> Phone Number?
+> Darkest Secret?
+> What would you like to do?
+(ADD, SEARCH, EXIT)
+> First Name?
+> Last Name?
+> Nickname?
+> Phone Number?
+> Darkest Secret?
+> What would you like to do?
+(ADD, SEARCH, EXIT)
+> First Name?
+> Last Name?
+> Nickname?
+> Phone Number?
+> Darkest Secret?
+> What would you like to do?
+(ADD, SEARCH, EXIT)
+> First Name?
+> Last Name?
+> Nickname?
+> Phone Number?
+> Darkest Secret?
+> What would you like to do?
+(ADD, SEARCH, EXIT)
+> First Name?
+> Last Name?
+> Nickname?
+> Phone Number?
+> Darkest Secret?
+> What would you like to do?
+(ADD, SEARCH, EXIT)
+> First Name?
+> Last Name?
+> Nickname?
+> Phone Number?
+> Darkest Secret?
+> What would you like to do?
+(ADD, SEARCH, EXIT)
+> First Name?
+> Last Name?
+> Nickname?
+> Phone Number?
+> Darkest Secret?
+> What would you like to do?
+(ADD, SEARCH, EXIT)
+> First Name?
+> Last Name?
+> Nickname?
+> Phone Number?
+> Darkest Secret?
+> What would you like to do?
+(ADD, SEARCH, EXIT)
+> +-------------------------------------------+
+|     Index|First name| Last name|  Nickname|
++-------------------------------------------+
+|         0|     Name1|     Last1|     Nick1|
+|         1|     Name2|     Last2|     Nick2|
+|         2|     Name3|     Last3|     Nick3|
+|         3|     Name4|     Last4|     Nick4|
+|         4|     Name5|     Last5|     Nick5|
+|         5|     Name6|     Last6|     Nick6|
+|         6|     Name7|     Last7|     Nick7|
+|         7|     Name8|     Last8|     Nick8|
++-------------------------------------------+
+Select contact with index:
+> First Name:     Name1
+Last Name:      Last1
+Nickname:       Nick1
+Phone Number:   111
+Darkest Secret: secret 1
+What would you like to do?
+(ADD, SEARCH, EXIT)
+> 

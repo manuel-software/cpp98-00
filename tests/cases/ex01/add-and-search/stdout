@@ -1,0 +1,46 @@
+Welcome to your PhoneBook!
+What would you like to do?
+(ADD, SEARCH, EXIT)
+> First Name?
+> Last Name?
+> Nickname?
+> Phone Number?
+> Darkest Secret?
+> What would you like to do?
+(ADD, SEARCH, EXIT)
+> First Name?
+> Last Name?
+> Nickname?
+> Phone Number?
+> Darkest Secret?
+> What would you like to do?
+(ADD, SEARCH, EXIT)
+> +-------------------------------------------+
+|     Index|First name| Last name|  Nickname|
++-------------------------------------------+
+|         0|       Ada|  Lovelace|  Countess|
+|         1|Alan Math.|    Turing|      Prof|
++-------------------------------------------+
+Select contact with index:
+> First Name:     Ada
+Last Name:      Lovelace
+Nickname:       Countess
+Phone Number:   0123456789
+Darkest Secret: first program
+What would you like to do?
+(ADD, SEARCH, EXIT)
+> +-------------------------------------------+
+|     Index|First name| Last name|  Nickname|
++-------------------------------------------+
+|         0|       Ada|  Lovelace|  Countess|
+|         1|Alan Math.|    Turing|      Prof|
++-------------------------------------------+
+Select contact with index:
+> First Name:     Alan Mathison
+Last Name:      Turing
+Nickname:       Prof
+Phone Number:   0987654321
+Darkest Secret: machines
+What would you like to do?
+(ADD, SEARCH, EXIT)
+> 

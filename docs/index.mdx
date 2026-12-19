@@ -1,0 +1,41 @@
+---
+title: Nine modules of C++98
+description: "Thirty-five small C++98 programs in nine modules, from classes and references to inheritance, casts, templates and the STL, each tested under AddressSanitizer."
+---
+
+<Hero
+  label="cpp98"
+  title={<>Nine modules<br />of C++98.</>}
+  lead="A personal learning project: thirty-five small programs that walk through C++ the old-fashioned way, in C++98 with no external libraries. Each module is its own repository, each exercise builds on its own, and every program runs in CI under AddressSanitizer, LeakSanitizer and UBSan against recorded runs. The runner shows the source next to those runs."
+  image="assets/runner.png"
+  imageAlt="The runner: module and exercise buttons, a terminal replaying a run, and the source with highlighting"
+  demo="demo/"
+  github="https://github.com/mlrcbsousa/CPP-Module-00"
+/>
+
+<Spec items={[["language", "C++98, -Wall -Wextra -Werror"], ["modules", "9 repositories, 35 exercises"], ["tests", "recorded runs under ASan, LSan and UBSan"], ["browser", "runner with source and real output"]]} />
+
+## The modules
+
+| Module | Topic | Exercises |
+| --- | --- | --- |
+| [00](/module-00/) | Namespaces, classes, I/O streams | megaphone, phone book, bank accounts |
+| [01](/module-01/) | Memory, pointers, references | zombies, references, weapons, search and replace, complaint levels |
+| [02](/module-02/) | Operator overloading, canonical form | a fixed-point number class, point in triangle |
+| [03](/module-03/) | Inheritance | ClapTrap, ScavTrap, FragTrap, DiamondTrap |
+| [04](/module-04/) | Subtype polymorphism, abstract classes, interfaces | animals, brains, materias |
+| [05](/module-05/) | Exceptions | bureaucrats, forms, an intern |
+| [06](/module-06/) | C++ casts | scalar conversion, serialization, real type |
+| [07](/module-07/) | Templates | swap/min/max, iter, Array |
+| [08](/module-08/) | Containers, iterators, algorithms | easyfind, Span, MutantStack |
+
+## Quick start
+
+```bash
+git clone https://github.com/mlrcbsousa/CPP-Module-01.git && cd CPP-Module-01
+make                 # builds every exercise in its folder
+./ex04/replace       # each exercise is its own program
+make test            # recorded runs, built with sanitizers
+```
+
+Or [open the runner](/demo/): pick a module and an exercise, read the code, press **Replay**.

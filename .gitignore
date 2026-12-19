@@ -1,38 +1,18 @@
-# Prerequisites
-*.d
-
-# Compiled Object files
-*.slo
-*.lo
+# build outputs
 *.o
-*.obj
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
-*.out
-*.app
-
-.vscode
+obj/
 ex00/megaphone
 ex01/phonebook
 ex02/accounts
+ex*/*.replace
+ex*/*_shrubbery
+.DS_Store
+.vscode/
 *.pdf
+# hub
+node_modules/
+site/
+.serve/
+modules/
+docs/module-*.mdx
+web/src/data.gen.json
