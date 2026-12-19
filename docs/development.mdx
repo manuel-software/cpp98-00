@@ -1,0 +1,45 @@
+---
+title: Development
+description: "How the hub is built: Make targets, collecting the nine module repositories, the runner and the docs site, and their Playwright tests."
+---
+
+## Make targets
+
+```bash
+make            # build every exercise of this module
+make test       # tests/run.sh: recorded runs under sanitizers
+make hub        # collect the nine modules (needs ../cpp-module-0N or MODULES_DIR)
+make web        # the runner in web/dist
+make docs       # this site in site/, runner at /demo/
+make e2e        # Playwright on the built site
+make help       # all targets
+```
+
+## How the hub is built
+
+`hub/collect.mjs` reads each module checkout (siblings `../cpp-module-01` to `../cpp-module-08`, or `$MODULES_DIR/CPP-Module-0N` in CI). For each exercise it takes the sources and the Makefile, without the file header, and every recorded case from `tests/cases/`. It writes:
+
+- `web/src/data.gen.json`, bundled into the runner;
+- `docs/module-NN.mdx`, one page per module with two sample runs per exercise.
+
+The exercise titles and descriptions live in `hub/modules.json`.
+
+## The runner
+
+`web/` is one TypeScript file bundled with esbuild into a single HTML page. It builds every node with `textContent`, so program output and source are never parsed as HTML. The address in the bar keeps the module, exercise and run (`#03/ex02/run`), so a link opens the same view.
+
+## Tests
+
+`web/e2e/` holds the Playwright tests: every docs page renders and its internal links resolve, link-preview tags, no sideways scrolling and 16px fields on phones, and the runner (all 35 exercises present, replaying a run, the address in the bar, source tabs).
+
+## Layout
+
+```text
+ex00/ ex01/ ex02/        exercises, each with its own Makefile
+tests/run.sh             recorded-run checker (same file in all nine repos)
+tests/cases/             recorded runs
+hub/                     modules.json and collect.mjs
+web/                     the runner
+website/                 the docs site (Fumadocs)
+docs/                    pages; module-NN.mdx are generated
+```

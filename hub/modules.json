@@ -1,0 +1,46 @@
+{
+  "00": { "title": "Namespaces, classes, I/O streams", "summary": "First steps in C++: std::string, streams, classes with private members and static counters.", "exercises": {
+    "ex00": { "title": "Megaphone", "about": "Upper-cases every argument and prints them as one line. std::toupper over std::string, and a fixed message with no arguments." },
+    "ex01": { "title": "Phone book", "about": "An interactive phone book of at most 8 contacts (the oldest is replaced) with ADD, SEARCH and EXIT. Columns are 10 characters wide, longer values end in a dot." },
+    "ex02": { "title": "Bank accounts", "about": "Rebuilds Account.cpp from a header, a test and a log file: static members count accounts, deposits and withdrawals, and every action prints a timestamped line." } } },
+  "01": { "title": "Memory, pointers, references", "summary": "Stack versus heap, new and delete, references against pointers, file streams and member function pointers.", "exercises": {
+    "ex00": { "title": "Zombies on stack and heap", "about": "newZombie allocates on the heap and returns the pointer; randomChump lives on the stack and dies at the end of the call. Destructors print, so the output shows when each object goes." },
+    "ex01": { "title": "Zombie horde", "about": "Allocates N zombies with one new[] and frees them with one delete[]." },
+    "ex02": { "title": "Address of a reference", "about": "A string, a pointer to it and a reference to it print the same address and value: a reference is another name, not a copy." },
+    "ex03": { "title": "Weapons", "about": "HumanA always has a weapon (a reference member), HumanB may not (a pointer). Changing the weapon's type shows in both." },
+    "ex04": { "title": "Search and replace", "about": "Copies a file to <name>.replace with every s1 replaced by s2, without std::string::replace. Errors for missing files and wrong arguments." },
+    "ex05": { "title": "Complaint levels", "about": "Harl::complain picks one of four private member functions through an array of member function pointers, no if/else chain." },
+    "ex06": { "title": "Complaint filter", "about": "Given a level, prints it and every level above it with a switch that falls through." } } },
+  "02": { "title": "Ad-hoc polymorphism, operator overloading, canonical form", "summary": "A fixed-point number class in orthodox canonical form, with comparison, arithmetic and increment operators.", "exercises": {
+    "ex00": { "title": "Fixed-point number", "about": "Default constructor, copy constructor, copy assignment and destructor, each printing, around an int with 8 fractional bits." },
+    "ex01": { "title": "Conversions", "about": "Builds the number from int and float, converts back with toInt and toFloat, and prints with operator<<." },
+    "ex02": { "title": "Operators", "about": "Comparison, arithmetic and the four increment and decrement operators, plus static min and max for const and non-const values." },
+    "ex03": { "title": "Point in triangle", "about": "bsp tells whether a point is strictly inside a triangle, using the fixed-point class for coordinates. Points on an edge or a vertex are outside." } } },
+  "03": { "title": "Inheritance", "summary": "A small robot hierarchy: construction and destruction order, protected members, and the diamond problem.", "exercises": {
+    "ex00": { "title": "ClapTrap", "about": "A robot with hit points, energy and attack damage that can attack, take damage and repair itself while it has energy and is alive." },
+    "ex01": { "title": "ScavTrap", "about": "Derives from ClapTrap with other stats and a guardGate mode. The output shows base constructed first, destroyed last." },
+    "ex02": { "title": "FragTrap", "about": "A second child class with its own stats and a highFivesGuys request." },
+    "ex03": { "title": "DiamondTrap", "about": "Inherits from both children through virtual inheritance, so there is one ClapTrap inside, and picks each stat from the right parent." } } },
+  "04": { "title": "Subtype polymorphism, abstract classes, interfaces", "summary": "Virtual functions, deep copies and pure virtual interfaces.", "exercises": {
+    "ex00": { "title": "Animals", "about": "makeSound is virtual on Animal and not on WrongAnimal, so a WrongCat through a WrongAnimal pointer makes the wrong sound." },
+    "ex01": { "title": "Brains", "about": "Cats and dogs own a heap Brain of 100 ideas. Copies are deep, and deleting through an Animal pointer runs the derived destructors." },
+    "ex02": { "title": "Abstract animal", "about": "The base class becomes abstract, so it can no longer be instantiated." },
+    "ex03": { "title": "Materia", "about": "Interfaces only: characters equip ice and cure materias cloned from a source that learnt them, with four slots and no leaks when unequipping." } } },
+  "05": { "title": "Repetition and exceptions", "summary": "Exceptions with custom classes, try and catch, and a small form-signing bureaucracy.", "exercises": {
+    "ex00": { "title": "Bureaucrat", "about": "Grades from 1 (highest) to 150. Out-of-range grades throw GradeTooHighException or GradeTooLowException." },
+    "ex01": { "title": "Forms", "about": "Forms need a grade to sign and a grade to execute; signing below grade throws, and the bureaucrat reports why." },
+    "ex02": { "title": "Concrete forms", "about": "An abstract form with three kinds: a shrubbery file in ASCII art, a robotomy that works half of the time, and a presidential pardon." },
+    "ex03": { "title": "Intern", "about": "makeForm builds a form from its name without an if/else forest, and reports unknown names." } } },
+  "06": { "title": "C++ casts", "summary": "static_cast, reinterpret_cast and dynamic_cast, each where it fits.", "exercises": {
+    "ex00": { "title": "Scalar conversion", "about": "Detects whether a literal is a char, int, float or double, converts it to all four with static_cast, and prints impossible or non displayable where needed (nan, inf, overflow)." },
+    "ex01": { "title": "Serialization", "about": "Turns a pointer into an uintptr_t and back with reinterpret_cast; the round trip gives the same address." },
+    "ex02": { "title": "Identify real type", "about": "Generates an A, B or C at random and identifies it through a Base pointer and a Base reference with dynamic_cast, without typeinfo." } } },
+  "07": { "title": "Templates", "summary": "Function templates and a class template with bounds-checked access.", "exercises": {
+    "ex00": { "title": "swap, min, max", "about": "Function templates that work on any type with the right operators." },
+    "ex01": { "title": "iter", "about": "Calls a function on every element of an array, for any element type and any function template instance." },
+    "ex02": { "title": "Array", "about": "A class template with new[] storage, deep copies, size() and operator[] that throws out of bounds." } } },
+  "08": { "title": "Templated containers, iterators, algorithms", "summary": "The STL: algorithms over containers, iterator ranges, and adapting std::stack.", "exercises": {
+    "ex00": { "title": "easyfind", "about": "Finds the first occurrence of an int in any container of ints with std::find, and throws when it is missing." },
+    "ex01": { "title": "Span", "about": "Stores up to N ints and reports the shortest and longest span between them, adding a whole iterator range at once." },
+    "ex02": { "title": "MutantStack", "about": "A std::stack that is iterable, by exposing the iterators of its underlying container." } } }
+}

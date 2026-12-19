@@ -1,0 +1,33 @@
+name: test
+
+# Builds every exercise with g++ and clang++ (-Wall -Wextra -Werror -std=c++98)
+# and checks the recorded runs under AddressSanitizer, LeakSanitizer and UBSan.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.cxx }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sanitizer runtime for clang
+        if: matrix.cxx == 'clang++'
+        run: dpkg -s libclang-rt-18-dev >/dev/null 2>&1 || (sudo apt-get update -q && sudo apt-get install -y -q libclang-rt-18-dev)
+      - name: Build every exercise
+        run: make CC=${{ matrix.cxx }}
+      - name: Recorded runs under sanitizers
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: tests/run.sh

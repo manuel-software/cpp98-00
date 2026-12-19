@@ -1,0 +1,44 @@
+---
+title: Testing
+description: "How every exercise is checked: recorded runs with arguments, input and files, compared against the real program built with AddressSanitizer, LeakSanitizer and UBSan."
+---
+
+Each module repository has the same `tests/run.sh`. For every exercise it builds the program with
+
+```bash
+-Wall -Wextra -Werror -std=c++98 -g -fsanitize=address,undefined -fno-sanitize-recover=all
+```
+
+then runs each recorded case in an empty folder and compares:
+
+- **standard output**, after addresses (`0x` and six or more hex digits) become `0xADDRESS`, and after the case's own `filter` (timestamps, random choices);
+- **standard error**, which must match exactly, so any sanitizer report or leak fails the case;
+- **the exit code**;
+- **files the program wrote**, for exercises that write files (search and replace).
+
+## A case
+
+A case is a folder `tests/cases/<exercise>/<name>/`:
+
+| File | Meaning |
+| --- | --- |
+| `args` | arguments, one per line |
+| `stdin` | input fed to the program |
+| `files/` | files copied into the working folder first |
+| `filter` | `sed` script applied to the output (timestamps, randomness) |
+| `stdout` | the expected output |
+| `stderr.expected` | the expected error output, if any |
+| `status` | the expected exit code, if not 0 |
+| `produces/` | files the program must write |
+
+```bash
+make test                       # every exercise
+tests/run.sh ex01 ex02          # some exercises
+tests/run.sh --update ex01      # record again after a change, then read the diff
+```
+
+`--update` refuses to record a run whose error output holds a sanitizer report, so a leak can never become the expected result.
+
+## CI
+
+Every push builds each exercise with `g++` and `clang++` and runs `tests/run.sh`. The hub site in `CPP-Module-00` checks out all nine repositories, collects their sources and recorded runs into the [runner](/demo/) and these pages, and tests the result with Playwright on phones and desktops.
