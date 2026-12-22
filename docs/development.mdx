@@ -8,7 +8,7 @@ description: "How the hub is built: Make targets, collecting the nine module rep
 ```bash
 make            # build every exercise of this module
 make test       # tests/run.sh: recorded runs under sanitizers
-make hub        # collect the nine modules (needs ../cpp-module-0N or MODULES_DIR)
+make hub        # collect the nine modules (needs ../cpp98-0N or MODULES_DIR)
 make wasm       # every exercise to WebAssembly in web/bin, then check every case (needs emsdk)
 make web        # the runner in web/dist
 make docs       # this site in site/, runner at /demo/
@@ -18,7 +18,7 @@ make help       # all targets
 
 ## How the hub is built
 
-`hub/collect.mjs` reads each module checkout (siblings `../cpp-module-01` to `../cpp-module-08`, or `$MODULES_DIR/CPP-Module-0N` in CI). For each exercise it takes the sources and the Makefile, without the file header, and every recorded case from `tests/cases/`. It writes:
+`hub/collect.mjs` reads each module checkout (siblings `../cpp98-01` to `../cpp98-08`, or `$MODULES_DIR/cpp98-0N` in CI). For each exercise it takes the sources and the Makefile, without the file header, and every recorded case from `tests/cases/`. It writes:
 
 - `web/src/data.gen.json`, bundled into the runner;
 - `docs/module-NN.mdx`, one page per module with two sample runs per exercise.

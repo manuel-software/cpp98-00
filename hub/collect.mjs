@@ -1,7 +1,7 @@
 // Collect the nine module repos into the hub: exercise sources and the cases
 // recorded by each repo's tests/run.sh (checked in CI against the real binaries).
 //
-//   node hub/collect.mjs            reads ../cpp-module-0N (or $MODULES_DIR/CPP-Module-0N)
+//   node hub/collect.mjs            reads ../cpp98-0N (or $MODULES_DIR/cpp98-0N)
 //
 // Writes web/src/data.gen.json (the runner) and docs/module-NN.mdx (one page per module).
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
@@ -14,7 +14,7 @@ const owner = "mlrcbsousa";
 const dirs = (n) => {
   if (n === "00") return [root];
   const base = process.env.MODULES_DIR ?? join(root, "..");
-  return [join(base, `CPP-Module-${n}`), join(base, `cpp-module-${n}`)];
+  return [join(base, `cpp98-${n}`), join(base, `cpp-module-${n}`)];
 };
 const read = (p) => (existsSync(p) ? readFileSync(p, "utf8") : null);
 const lines = (s) => (s ?? "").split("\n").filter((l, i, a) => !(i === a.length - 1 && l === ""));
@@ -25,7 +25,7 @@ const data = { modules: {} };
 for (const [n, m] of Object.entries(meta)) {
   const dir = dirs(n).find((d) => existsSync(join(d, "ex00")));
   if (!dir) throw new Error(`module ${n}: no checkout found (${dirs(n).join(", ")})`);
-  const repo = `${owner}/CPP-Module-${n}`;
+  const repo = `${owner}/cpp98-${n}`;
   const exercises = {};
   for (const ex of readdirSync(dir).filter((e) => /^ex\d\d$/.test(e)).sort()) {
     const exDir = join(dir, ex);
@@ -61,7 +61,7 @@ for (const [n, m] of Object.entries(meta)) {
   }
   data.modules[n] = { title: m.title, summary: m.summary, repo, exercises };
 }
-// The school's file header (11 lines of ASCII art, author and dates) is noise
+// An ASCII-art file banner (author and dates), if a file still has one, is noise
 // in the runner: drop it from what is shown.
 function stripHeader(src) {
   return src
@@ -82,7 +82,7 @@ for (const [n, m] of Object.entries(data.modules)) {
   out.push("---", `title: "Module ${n}: ${m.title}"`, `description: "${m.summary.replace(/"/g, "'")}"`, "---", "");
   out.push(esc(m.summary), "");
   out.push(`Source: [${m.repo}](https://github.com/${m.repo}). Every exercise builds on its own with \`make\` in its folder; \`tests/run.sh\` builds each one with sanitizers and checks the runs below.`, "");
-  out.push("```bash", `git clone https://github.com/${m.repo}.git && cd CPP-Module-${n}`, "make            # every exercise", "make test       # recorded runs, under AddressSanitizer and UBSan", "```", "");
+  out.push("```bash", `git clone https://github.com/${m.repo}.git && cd cpp98-${n}`, "make            # every exercise", "make test       # recorded runs, under AddressSanitizer and UBSan", "```", "");
   for (const [ex, e] of Object.entries(m.exercises)) {
     total++;
     out.push(`## ${ex} · ${esc(e.title)}`, "", esc(e.about), "");
