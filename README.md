@@ -1,11 +1,11 @@
 # C++98 module 00: Namespaces, classes, I/O streams
 
-First steps in C++: std::string, streams, classes with private members and static counters. Part of [cpp98](https://mlrcbsousa.github.io/CPP-Module-00/), a personal learning project of nine modules of small C++98 programs.
+First steps in C++: std::string, streams, classes with private members and static counters. Part of [cpp98](https://mlrcbsousa.github.io/cpp98-00/), a personal learning project of nine modules of small C++98 programs.
 
-- Docs for this module: https://mlrcbsousa.github.io/CPP-Module-00/module-00/
-- Runner (source, recorded runs, and the real programs in WebAssembly with your own input): https://mlrcbsousa.github.io/CPP-Module-00/demo/#00
+- Docs for this module: https://mlrcbsousa.github.io/cpp98-00/module-00/
+- Runner (source, recorded runs, and the real programs in WebAssembly with your own input): https://mlrcbsousa.github.io/cpp98-00/demo/#00
 
-This repository also hosts the hub for all nine modules: the [docs](https://mlrcbsousa.github.io/CPP-Module-00/) and the [runner](https://mlrcbsousa.github.io/CPP-Module-00/demo/) (`make docs`, see [development](https://mlrcbsousa.github.io/CPP-Module-00/development/)).
+This repository also hosts the hub for all nine modules: the [docs](https://mlrcbsousa.github.io/cpp98-00/) and the [runner](https://mlrcbsousa.github.io/cpp98-00/demo/) (`make docs`, see [development](https://mlrcbsousa.github.io/cpp98-00/development/)).
 
 ## Exercises
 
@@ -23,4 +23,8 @@ make test       # recorded runs, built with AddressSanitizer, LeakSanitizer and 
 make help       # all targets
 ```
 
-Each exercise compiles with `-Wall -Wextra -Werror -std=c++98` and no external libraries. `tests/run.sh` builds each one with sanitizers and compares its output, error output, exit code and written files with the cases in `tests/cases/`; see [testing](https://mlrcbsousa.github.io/CPP-Module-00/testing/). CI runs it with g++ and clang++.
+Each exercise compiles with `-Wall -Wextra -Werror -std=c++98` and no external libraries. `tests/run.sh` builds each one with sanitizers and compares its output, error output, exit code and written files with the cases in `tests/cases/`; see [testing](https://mlrcbsousa.github.io/cpp98-00/testing/). CI runs it with g++ and clang++.
+
+## AI usage
+
+An AI assistant helped write the docs, the test harness and recorded cases, and the browser runner; the exercise code is my own.

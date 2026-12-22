@@ -6,7 +6,7 @@
 //   node hub/wasm.mjs --check   check only (needs a previous build)
 //
 // Needs em++ on PATH (emsdk). Module checkouts are found like collect.mjs does:
-// ../cpp-module-0N, or $MODULES_DIR/CPP-Module-0N.
+// ../cpp98-0N, or $MODULES_DIR/cpp98-0N.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -19,7 +19,7 @@ const out = join(root, "web/bin");
 const dirs = (n) => {
   if (n === "00") return [root];
   const base = process.env.MODULES_DIR ?? join(root, "..");
-  return [join(base, `CPP-Module-${n}`), join(base, `cpp-module-${n}`)];
+  return [join(base, `cpp98-${n}`), join(base, `cpp-module-${n}`)];
 };
 // Same warnings as the repos' Makefiles. -fwasm-exceptions: native WebAssembly
 // exceptions (smaller and faster than the JavaScript fallback).
