@@ -1,5 +1,5 @@
 // Collect the nine module repos into the hub: exercise sources and the cases
-// recorded by each repo's tests/run.sh (checked in CI against the real binaries).
+// recorded by each repo's tests (checked in CI against the real binaries).
 //
 //   node hub/collect.mjs            reads ../cpp98-0N (or $MODULES_DIR/cpp98-0N)
 //
@@ -81,7 +81,7 @@ for (const [n, m] of Object.entries(data.modules)) {
   const out = [];
   out.push("---", `title: "Module ${n}: ${m.title}"`, `description: "${m.summary.replace(/"/g, "'")}"`, "---", "");
   out.push(esc(m.summary), "");
-  out.push(`Source: [${m.repo}](https://github.com/${m.repo}). Every exercise builds on its own with \`make\` in its folder; \`tests/run.sh\` builds each one with sanitizers and checks the runs below.`, "");
+  out.push(`Source: [${m.repo}](https://github.com/${m.repo}). Every exercise builds on its own with \`make\` in its folder; \`make test\` builds each one with sanitizers and checks the runs below.`, "");
   out.push("```bash", `git clone https://github.com/${m.repo}.git && cd cpp98-${n}`, "make            # every exercise", "make test       # recorded runs, under AddressSanitizer and UBSan", "```", "");
   for (const [ex, e] of Object.entries(m.exercises)) {
     total++;

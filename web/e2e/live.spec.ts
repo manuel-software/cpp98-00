@@ -2,7 +2,7 @@ import { expect, test, Page } from "@playwright/test";
 
 // The live Run: the real programs, compiled to WebAssembly by hub/wasm.mjs,
 // run in a worker. With the recorded arguments and input every run must give
-// the recorded output (the same check as each module's tests/run.sh).
+// the recorded output (the same check as each module's make test).
 type Runner = { cases(): string[]; split(s: string): string[]; result(): { kind: string; text: string } };
 const runner = (page: Page) => ({
   cases: () => page.evaluate(() => (globalThis as unknown as { runner: Runner }).runner.cases()),

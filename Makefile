@@ -7,7 +7,7 @@ all:		## build every exercise
 			@for e in $(EXERCISES); do $(MAKE) -s -C $$e || exit 1; done
 
 test:		## recorded runs under AddressSanitizer, LeakSanitizer and UBSan
-			tests/run.sh
+			python3 tests/golden_run.py
 
 clean:		## remove objects
 			@for e in $(EXERCISES); do $(MAKE) -s -C $$e clean; done
