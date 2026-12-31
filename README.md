@@ -23,7 +23,7 @@ make test       # recorded runs, built with AddressSanitizer, LeakSanitizer and 
 make help       # all targets
 ```
 
-Each exercise compiles with `-Wall -Wextra -Werror -std=c++98` and no external libraries. `tests/run.sh` builds each one with sanitizers and compares its output, error output, exit code and written files with the cases in `tests/cases/`; see [testing](https://mlrcbsousa.github.io/cpp98-00/testing/). CI runs it with g++ and clang++.
+Each exercise compiles with `-Wall -Wextra -Werror -std=c++98` and no external libraries. `make test` builds each one with sanitizers and compares its output, error output, exit code and written files with the cases in `tests/cases/`; see [testing](https://mlrcbsousa.github.io/cpp98-00/testing/). CI runs it with g++ and clang++.
 
 ## AI usage
 

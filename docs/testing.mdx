@@ -3,7 +3,7 @@ title: Testing
 description: "How every exercise is checked: recorded runs with arguments, input and files, compared against the real program built with AddressSanitizer, LeakSanitizer and UBSan."
 ---
 
-Each module repository has the same `tests/run.sh`. For every exercise it builds the program with
+`make test` runs [golden-run](https://github.com/manuel-software/golden-run), kept as a copy in `tests/golden_run.py`, with the settings in `golden.cfg`. It needs Python 3.10 or newer. For every exercise it builds the program with
 
 ```bash
 -Wall -Wextra -Werror -std=c++98 -g -fsanitize=address,undefined -fno-sanitize-recover=all
@@ -34,17 +34,17 @@ A case is a folder `tests/cases/<exercise>/<name>/`:
 | `produces/` | files the program must write |
 
 ```bash
-make test                       # every exercise
-tests/run.sh ex01 ex02          # some exercises
-tests/run.sh --update ex01      # record again after a change, then read the diff
+make test                                 # every exercise
+python3 tests/golden_run.py ex01 ex02      # some exercises
+python3 tests/golden_run.py --update ex01  # record again after a change, then read the diff
 ```
 
 `--update` refuses to record a run whose error output holds a sanitizer report, so a leak can never become the expected result.
 
 ## CI
 
-Every push builds each exercise with `g++` and `clang++` and runs `tests/run.sh`. The hub site in `cpp98-00` checks out all nine repositories, collects their sources and recorded runs into the [runner](/demo/) and these pages, and tests the result with Playwright on phones and desktops.
+Every push builds each exercise with `g++` and `clang++` and runs the recorded cases. The hub site in `cpp98-00` checks out all nine repositories, collects their sources and recorded runs into the [runner](/demo/) and these pages, and tests the result with Playwright on phones and desktops.
 
 ## In the browser
 
-The hub also builds every exercise with [emscripten](https://emscripten.org) (`hub/wasm.mjs`, same `-std=c++98 -Wall -Wextra -Werror`) and runs each recorded case against the WebAssembly build, first in Node.js, then again in a browser through the runner's **Run** button (Playwright). Both use the same comparison as `tests/run.sh` (`web/src/compare.mjs`). Running the cases on a second compiler and standard library already found two real bugs: a range check that relied on a 64-bit `long`, and an array that was never initialised.
+The hub also builds every exercise with [emscripten](https://emscripten.org) (`hub/wasm.mjs`, same `-std=c++98 -Wall -Wextra -Werror`) and runs each recorded case against the WebAssembly build, first in Node.js, then again in a browser through the runner's **Run** button (Playwright). Both use the same comparison as `make test` (`web/src/compare.mjs`). Running the cases on a second compiler and standard library already found two real bugs: a range check that relied on a 64-bit `long`, and an array that was never initialised.

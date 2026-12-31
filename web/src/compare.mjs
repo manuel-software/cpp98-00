@@ -1,7 +1,7 @@
 // Shared by the runner and hub/wasm.mjs: make a run comparable with its
-// recording, the way each repo's tests/run.sh does.
+// recording, the way each repo's make test does.
 
-/** Addresses change between runs: tests/run.sh writes 0xADDRESS for 0x + 6 or more hex digits. */
+/** Addresses change between runs: the recordings have 0xADDRESS for 0x + 6 or more hex digits. */
 export function normalise(text) {
   return text.replace(/0x[0-9a-fA-F]{6,}/g, "0xADDRESS");
 }

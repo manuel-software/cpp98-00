@@ -1,7 +1,7 @@
 // The runner: pick a module, an exercise and a recorded run; replay its output
 // next to the source, or run the real program, compiled to WebAssembly, with
 // your own arguments and input. Data comes from hub/collect.mjs (data.gen.json),
-// which reads each module's sources and the cases its tests/run.sh checks in CI;
+// which reads each module's sources and the cases its make test checks in CI;
 // the programs come from hub/wasm.mjs (bin/).
 import raw from "./data.gen.json";
 import { highlight } from "./highlight";

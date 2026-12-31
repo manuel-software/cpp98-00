@@ -30,4 +30,4 @@ jobs:
       - name: Recorded runs under sanitizers
         env:
           CXX: ${{ matrix.cxx }}
-        run: tests/run.sh
+        run: python3 tests/golden_run.py
